@@ -21,8 +21,13 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Installa piattaforma e build tools Android
+        run: |
+          yes | sdkmanager --licenses > /dev/null
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
       - name: Compila l'APK di debug
-        run: gradle :app:assembleDebug
+        run: gradle :app:assembleDebug --no-daemon --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
